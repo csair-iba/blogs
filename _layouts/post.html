@@ -1,10 +1,19 @@
 ---
 layout: default
 ---
-{% assign words = content | strip_html | number_of_words %}
-{% assign minutes = words | plus: 119 | divided_by: 238 | at_least: 1 %}
+{% assign all_authors = "" | split: "" %}
+{% if page.author %}
+  {% assign all_authors = all_authors | push: page.author %}
+{% endif %}
+{% if page.coAuthors and page.coAuthors.size > 0 %}
+  {% for co in page.coAuthors %}
+    {% assign all_authors = all_authors | push: co %}
+  {% endfor %}
+{% endif %}
+{% assign author_count = all_authors.size %}
+{% assign per_col = author_count | plus: 1 | divided_by: 2 %}
+{% if author_count <= 2 %}{% assign per_col = author_count %}{% endif %}
 {% assign primary_author = site.data.authors[page.author] %}
-{% assign primary_name = primary_author.name | default: page.author %}
 {% assign primary_affil = primary_author.affiliation | default: "CSAIR, IBA Karachi" %}
 
 <article class="post">
@@ -15,40 +24,29 @@ layout: default
     {% endif %}
   </header>
 
-  <div class="distill-byline">
-    <div class="byline-col byline-authors">
-      <h3>{% if page.coAuthors and page.coAuthors.size > 0 %}Authors{% else %}Author{% endif %}</h3>
-      <div class="byline-author-list{% if page.coAuthors and page.coAuthors.size > 1 %} multi{% endif %}">
-        {% if primary_name %}
-          <p class="byline-name">
-            {%- if primary_author.url -%}<a href="{{ primary_author.url }}" target="_blank" rel="noopener noreferrer">{{ primary_name }}</a>{%- else -%}{{ primary_name }}{%- endif -%}
+  <div class="d-byline">
+    <div class="byline">
+      <div class="authors-affiliations">
+        <h3 style="grid-column: 1; grid-row: 1;">{% if author_count > 1 %}Authors{% else %}Author{% endif %}</h3>
+        <h3 style="grid-column: 2; grid-row: 1;" aria-hidden="true"></h3>
+        <h3 style="grid-column: 3; grid-row: 1;">Affiliation</h3>
+        {% for slug in all_authors %}
+          {% assign idx = forloop.index0 %}
+          {% assign col = idx | divided_by: per_col | plus: 1 %}
+          {% assign row = idx | modulo: per_col | plus: 2 %}
+          {% assign info = site.data.authors[slug] %}
+          {% assign name = info.name | default: slug %}
+          <p class="author" style="grid-column: {{ col }}; grid-row: {{ row }};">
+            {%- if info.url -%}<a class="name" href="{{ info.url }}" target="_blank" rel="noopener noreferrer">{{ name }}</a>{%- else -%}<span class="name">{{ name }}</span>{%- endif -%}
           </p>
-        {% endif %}
-        {% if page.coAuthors and page.coAuthors.size > 0 %}
-          {% for co in page.coAuthors %}
-            {% assign co_info = site.data.authors[co] %}
-            {% assign co_name = co_info.name | default: co %}
-            <p class="byline-name">
-              {%- if co_info.url -%}<a href="{{ co_info.url }}" target="_blank" rel="noopener noreferrer">{{ co_name }}</a>{%- else -%}{{ co_name }}{%- endif -%}
-            </p>
-          {% endfor %}
-        {% endif %}
+        {% endfor %}
+        <p class="affiliation" style="grid-column: 3; grid-row: 2;">{{ primary_affil }}</p>
       </div>
-    </div>
 
-    <div class="byline-col">
-      <h3>Affiliation</h3>
-      <p>{{ primary_affil }}</p>
-    </div>
-
-    <div class="byline-col">
-      <h3>Published</h3>
-      <p>{{ page.date | date: "%b %-d, %Y" }}</p>
-    </div>
-
-    <div class="byline-col">
-      <h3>{% if page.category %}Topic{% else %}Reading Time{% endif %}</h3>
-      <p>{% if page.category %}{{ page.category }}{% else %}{{ minutes }} min{% endif %}</p>
+      <div class="published">
+        <h3>Published</h3>
+        <p>{{ page.date | date: "%b. %-d, %Y" }}</p>
+      </div>
     </div>
   </div>
 

@@ -1,8 +1,21 @@
 ---
 ---
-$base-font-family: "Inter", system-ui, -apple-system, sans-serif;
+$base-font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
 
 @import "minima";
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("{{ '/assets/fonts/InstrumentSans.woff2' | relative_url }}") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("{{ '/assets/fonts/IBMPlexMono-Regular.woff2' | relative_url }}") format("woff2");
+  font-display: swap;
+}
 
 :root {
   --bg: #ffffff;
@@ -12,10 +25,6 @@ $base-font-family: "Inter", system-ui, -apple-system, sans-serif;
   --line: #e2e8f0;
   --accent: #0386d6;
   --accent-hover: #0268a8;
-  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
-  --font-serif: "Source Serif 4", Georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   // Aliases for SVG diagrams
   --page: var(--bg);
@@ -62,13 +71,9 @@ code,
   border-color: var(--line);
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-}
-
 pre,
 code {
-  font-family: var(--font-mono);
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* Simplified CSAIR navbar (matches main site) */
@@ -245,13 +250,13 @@ code {
   }
 }
 
-/* Main column */
+/* Main column: flush reading measure for title, byline rules, and post body */
 .page-content {
   padding: 2.5rem 0 3rem;
 }
 
 .wrapper {
-  max-width: 920px;
+  max-width: 800px;
   padding-left: 1.5rem;
   padding-right: 1.5rem;
 }
@@ -263,7 +268,7 @@ code {
   }
 }
 
-/* Blog index header (matches main site page-header) */
+/* Blog index header */
 .home-header {
   margin-bottom: 2.25rem;
   padding-bottom: 1.75rem;
@@ -277,10 +282,8 @@ code {
   }
 
   p {
-    max-width: 62ch;
-    font-family: var(--font-serif);
     color: var(--muted);
-    font-size: 1.05rem;
+    font-size: 1.025rem;
     margin-bottom: 0;
   }
 }
@@ -330,16 +333,12 @@ code {
 
   p {
     margin: 0.55rem 0 0;
-    font-family: var(--font-serif);
     color: var(--muted);
-    font-size: 0.98rem;
-    max-width: 72ch;
+    font-size: 0.95rem;
   }
 
   .read-more {
     margin-left: 0.35rem;
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
     font-weight: 600;
     white-space: nowrap;
   }
@@ -349,13 +348,13 @@ code {
   display: none;
 }
 
-/* Post header & JAX Scaling Book / Distill metadata bar */
+/* Post header */
 .post-header {
   margin-bottom: 1.5rem;
 }
 
 .post-title {
-  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.18;
@@ -363,107 +362,111 @@ code {
 }
 
 .post-summary {
-  font-family: var(--font-serif);
   font-size: 1.15rem;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--muted);
-  max-width: 68ch;
   margin-bottom: 0;
 }
 
-.distill-byline {
-  display: grid;
-  grid-template-columns: minmax(180px, 1.5fr) minmax(130px, 1fr) minmax(110px, 0.85fr) minmax(130px, 1fr);
-  gap: 1rem 1.75rem;
-  margin: 1.75rem 0 2.5rem;
-  padding: 1rem 0;
+/* Distill / JAX Scaling Book byline */
+.d-byline {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+  font-size: 0.8rem;
+  line-height: 1.8em;
+  padding: 1.25rem 0;
+  margin: 1.75rem 0 2.25rem;
+
+  .byline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 0;
+  }
+
+  @media (min-width: 768px) {
+    .byline {
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 0;
+    }
+  }
+
+  .authors-affiliations {
+    display: grid;
+    grid-column: span 3;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
 
   h3 {
-    margin: 0 0 0.35rem;
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: 0.65rem;
+    font-weight: 400;
     color: var(--muted);
+    margin: 0 0 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
   }
 
   p {
     margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.45;
+    font-size: 0.85rem;
+    line-height: 1.8em;
     color: var(--ink);
   }
 
-  .byline-name {
+  p.author {
     font-weight: 500;
+  }
 
-    a,
-    a:visited {
-      color: var(--ink);
-      text-decoration: none;
+  p.affiliation {
+    color: var(--muted);
+  }
 
-      &:hover {
-        color: var(--accent);
-        text-decoration: underline;
-        text-underline-offset: 2px;
+  a,
+  a:visited {
+    color: var(--ink);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .byline {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .authors-affiliations {
+      grid-column: span 1;
+      grid-template-columns: 1fr 1fr;
+
+      h3[style*="grid-column: 2"] {
+        display: none;
+      }
+
+      h3[style*="grid-column: 3"],
+      p.affiliation {
+        grid-column: 2 !important;
+      }
+
+      p.author[style*="grid-column: 2"] {
+        grid-column: 1 !important;
+        grid-row: auto !important;
       }
     }
   }
-
-  .byline-author-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-
-    &.multi {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, auto));
-      gap: 0.15rem 1.25rem;
-      justify-content: start;
-    }
-  }
 }
 
-@media (max-width: 720px) {
-  .distill-byline {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem 1.25rem;
-  }
-}
-
-@media (max-width: 440px) {
-  .distill-byline {
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
-
-    .byline-author-list.multi {
-      grid-template-columns: 1fr;
-    }
-  }
-}
-
-/* Post content & sticky TOC */
+/* Post content: spans full column width to align flush with byline rules */
 .post-content {
-  max-width: 72ch;
-
-  p,
-  li,
-  blockquote {
-    font-family: var(--font-serif);
-    font-size: 1.075rem;
-    line-height: 1.72;
-  }
-
-  #markdown-toc,
-  #markdown-toc li,
-  .footnotes,
-  .footnotes p,
-  .footnotes li,
-  table {
-    font-family: var(--font-sans);
+  > p,
+  > ul li,
+  > ol li,
+  blockquote p {
+    text-align: justify;
+    hyphens: auto;
   }
 
   [id] {
@@ -496,18 +499,53 @@ code {
   }
 }
 
-#markdown-toc::before {
-  content: "Contents";
-  display: block;
-  margin-bottom: 0.55rem;
-  color: var(--ink);
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+/* Compact left TOC (same proportions as syedtaha22/blog) */
+#markdown-toc {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: left;
+  hyphens: none;
+
+  &::before {
+    content: "Contents";
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  li {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin-bottom: 0.3rem;
+    text-align: left;
+    hyphens: none;
+  }
+
+  ul {
+    margin: 0.2rem 0 0.35rem 0.9rem;
+  }
+
+  a,
+  a:visited {
+    color: var(--muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  code {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 0.8rem;
+  }
 }
 
-@media (min-width: 1360px) {
+@media (min-width: 1300px) {
   #markdown-toc {
     box-sizing: border-box;
     float: left;
@@ -519,32 +557,9 @@ code {
     margin: 0 2rem 0 -15.5rem;
     padding: 0;
     list-style: none;
-    font-size: 0.84rem;
-    line-height: 1.45;
 
     ul {
-      margin: 0.25rem 0 0.4rem 0.9rem;
       list-style: none;
-    }
-
-    li {
-      margin-bottom: 0.35rem;
-    }
-
-    a,
-    a:visited {
-      color: var(--muted);
-      text-decoration: none;
-
-      &:hover {
-        color: var(--accent);
-      }
-    }
-
-    code {
-      background: none;
-      border: 0;
-      padding: 0;
     }
   }
 }
@@ -589,20 +604,35 @@ table td {
   vertical-align: -0.1em;
 }
 
+/* Compact footnotes / references */
 .footnotes {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   line-height: 1.5;
 
+  ol {
+    margin-bottom: 0;
+  }
+
+  li {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin-bottom: 0.45rem;
+  }
+
   li p {
-    margin-bottom: 0.3rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin-bottom: 0.25rem;
     overflow-wrap: anywhere;
   }
 }
 
 .giscus {
   margin-top: 3rem;
-  max-width: 72ch;
 }
 
 /* Dark syntax highlighting */
