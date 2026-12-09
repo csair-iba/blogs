@@ -12,7 +12,7 @@ excerpt: "From click to reply in about 100 milliseconds: bitboards, a CNN-guided
 
 * TOC
 {:toc}
-Click a square on the [Othello playground](/playground/othello) and a server on a single CPU core
+Click a square on the [Othello playground](/othello/) and a server on a single CPU core
 starts imagining the future.
 It grows a tree of positions, follows hundreds of promising lines through it, and answers with the
 move that those lines favour most.
@@ -881,5 +881,5 @@ If the extension fails to import, the service starts the Python engine and logs 
 [^3]: S. Taha. Understanding PUCT in Monte Carlo Tree Search. Documentation of the training repository. [docs/mcts.md](https://github.com/syedtaha22/othello-engine/blob/train/docs/mcts.md)
 [^4]: T. Yamana. Egaroucid, an Othello AI. [github.com/Nyanyan/Egaroucid](https://github.com/Nyanyan/Egaroucid)
 [^5]: S. Taha. Knowledge distillation notebooks of the training repository: [distill.ipynb](https://github.com/syedtaha22/othello-engine/blob/train/notebooks/distill.ipynb) and [eg_distill.ipynb](https://github.com/syedtaha22/othello-engine/blob/train/notebooks/eg_distill.ipynb).
-[^6]: S. Taha. Serving repository with the C++ engine, the benchmark scripts and the results. [github.com/systems-resarch-at-iba/othello](https://github.com/systems-resarch-at-iba/othello)
+[^6]: S. Taha. Serving repository with the C++ engine, the benchmark scripts and the results. [github.com/csair-iba/othello](https://github.com/csair-iba/othello)
 [^7]: S. Williams, A. Waterman, D. Patterson. Roofline: An Insightful Visual Performance Model for Floating-Point Programs and Multicore Architectures. Technical Report UCB/EECS-2008-134, University of California, Berkeley, 2008. [EECS-2008-134](http://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html)

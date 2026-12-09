@@ -6,78 +6,99 @@ date: "2026-07-25"
 author: syed-taha
 category: "Announcements"
 tags: ["Announcements"]
-excerpt: "How to fork, write, and submit a post, and a full reference for the Markdown this blog renders, including math."
+excerpt: "How to fork, write, preview, and submit a post, plus a full reference for the Markdown this blog renders, including math."
 ---
 
 * TOC
 {:toc}
-If you've got something worth writing about, here's the whole path: how the post you're reading right now got published, how to write your own, and a reference for everything you can put in it.
+If you've got something worth writing about, here's the whole path: how the post you're reading right now got published, how to write and preview your own, and a reference for everything you can put in it.
 
 ## How posts get here
 
-There's no login, no dashboard, no "new post" button on this site. Every post you read here is a Markdown file that lived in a pull request first. The source lives at [github.com/systems-resarch-at-iba/blog](https://github.com/systems-resarch-at-iba/blog), a separate repository from the website itself, and that's the only way anything gets published.
+There's no login, no dashboard, no "new post" button on this site. Every post you read here is a Markdown file built by Jekyll and published through GitHub Pages. The source lives at [github.com/csair-iba/blogs](https://github.com/csair-iba/blogs), and every post arrives as a pull request against `main`.
 
 ### 1. Fork the repository
 
-Go to [github.com/systems-resarch-at-iba/blog](https://github.com/systems-resarch-at-iba/blog) and fork this repository. Writers don't get push access to the main repo directly; working from a fork is what lets anyone contribute without needing that access, and keeps the main repo's branch list free of one branch per post.
+Go to [github.com/csair-iba/blogs](https://github.com/csair-iba/blogs) and fork the repository. Writers work from a fork rather than pushing directly to `main`, which lets anyone contribute without needing push access and keeps the main repo's branch list clean.
 
 ```bash
-git clone git@github.com:your-username/blog.git
-cd blog
+git clone git@github.com:your-username/blogs.git
+cd blogs
 ```
 
 ### 2. Add your post
 
-Create a new file at `posts/your-post-slug.md`. The filename becomes the post's URL, so keep it lowercase and hyphen separated, for example `posts/optimizing-cache-coherency.md` will publish at `/blog/optimizing-cache-coherency`.
+Create a new file in `_posts/` named `YYYY-MM-DD-your-post-slug.md`. The slug after the date becomes the post's URL, so keep it lowercase and hyphen separated. For example, `_posts/2026-11-04-optimizing-cache-coherency.md` publishes at `/blogs/optimizing-cache-coherency/`.
 
-Every post starts with a frontmatter block: a fenced section of `key: value` pairs between two `---` lines, before anything else in the file. Here's a complete one:
+Every post starts with a frontmatter block: a fenced section of `key: value` pairs between two `---` lines at the top of the file. Here's a complete one:
 
 ```yaml
 ---
+layout: post
 title: "Your Post Title"
-date: "2026-01-01"
+date: "2026-11-04"
 author: your-author-slug
+coAuthors: ["co-author-slug"]
 category: "Operating Systems"
 tags: ["Linux", "Scheduling"]
 excerpt: "One or two sentences, around 160 characters. Shown on the blog index and as the page's meta description."
-status: published
+math: false
 ---
 ```
 
-What each field actually does:
+What each field does:
 
+- **layout**: always `post`.
 - **title**: the post's headline, shown at the top of the page and in the browser tab.
-- **date**: `YYYY-MM-DD`. Used for sorting the blog index newest first.
-- **author**: your author slug, not your display name. If you don't have one yet, ask a maintainer to add you before opening your PR; don't invent one or use someone else's.
-- **coAuthors**: optional. A list of the author slugs of everyone else who wrote the post, for example `["author-one", "author-two"]`. Each name appears in the byline and in the author box at the bottom of the post.
-- **category**: the single primary topic, shown on the post and used to group posts on the blog index. Use one of the categories already in use rather than inventing a new one for a single post; skim a couple of existing posts to see what's there.
-- **tags**: a short list of more specific keywords. There's no fixed list; use however many are actually relevant.
-- **excerpt**: the one- or two-sentence summary shown on the blog index card and used as the page's meta description. This is often the first thing someone reads before deciding to click in, so write it as an actual summary, not a placeholder.
-- **status**: `published` or `draft`. A draft is invisible on the live site (not listed, and not reachable by its URL either) but can still be merged, so you can land a work in progress and finish the writing later without anyone seeing it early.
+- **date**: `YYYY-MM-DD`. Used to sort the blog index newest first and shown in the post byline.
+- **author**: your author slug from `_data/authors.yml` (or your full name if you aren't listed yet). If you're a regular contributor, add your entry to `_data/authors.yml` in the same PR.
+- **coAuthors**: optional. A list of author slugs (or full names) for everyone else who wrote the post, for example `["author-one", "author-two"]`. All authors appear in the byline at the top of the post.
+- **category**: the single primary topic, shown in the post header and on the blog index. Use one of the categories already in use rather than inventing a new one for a single post; skim a couple of existing posts to see what's there.
+- **tags**: optional. A short list of more specific keywords.
+- **excerpt**: a one- or two-sentence summary shown on the blog index and used as the page's meta description. Write it as an actual summary, not a placeholder.
+- **math**: optional, defaults to `false`. Set `math: true` if your post includes LaTeX math (rendered with KaTeX).
+- **published**: optional, defaults to `true`. Set `published: false` (or keep the file in `_drafts/`) if you want to keep a work in progress out of the live build.
 
-After the closing `---`, write your post body in plain Markdown. Raw HTML is also allowed and rendered as is, but Markdown should be your default; save HTML for the rare case Markdown genuinely can't express.
+Right after the closing `---`, add a table of contents marker if your post is long enough to benefit from the left-hand **Contents** sidebar:
 
-> Make sure you read README.md and CONTRIBUTING.md before writing.
+```markdown
+* TOC
+{:toc}
+```
 
-### 3. Commit and push to your fork
+Then write your post body in plain Markdown. Raw HTML is also supported when needed, but Markdown should be your default.
+
+> Make sure you read `README.md` and `CONTRIBUTING.md` before writing.
+
+### 3. Preview locally
+
+Because this is a standard Jekyll site, you can check formatting, diagrams, math, and light/dark themes locally before opening a PR:
 
 ```bash
-git add posts/your-post-slug.md
+bundle config set --local path vendor/bundle
+bundle install
+bundle exec jekyll serve --livereload
+```
+
+Then open [http://127.0.0.1:4000/blogs/](http://127.0.0.1:4000/blogs/) in your browser. If you're working on an unpublished draft in `_drafts/`, pass `--drafts` to `jekyll serve`.
+
+### 4. Commit, push, and open a pull request
+
+```bash
+git add _posts/2026-11-04-your-post-slug.md
 git commit -m "Add post: Your Post Title"
 git push
 ```
 
-If your post includes an image, add it in the same commit:
+If your post includes images, commit them alongside the post:
 
 ```bash
-git add posts/your-post-slug.md images/your-image.webp
+git add _posts/2026-11-04-your-post-slug.md images/your-image.webp
 git commit -m "Add post: Your Post Title"
 git push
 ```
 
-### 4. Open a pull request
-
-Create a pull request from your fork, targeting this repo's `main` branch. Once it's open, two things happen: CI automatically checks your frontmatter fields and image formats, and a maintainer reviews the actual writing. Small wording fixes can happen right on the PR; anything about scope or accuracy is worth discussing before it's approved. Once it's approved and merged, it's live.
+Open a pull request from your fork targeting `csair-iba/blogs`'s `main` branch. A maintainer will review the writing for technical accuracy, clarity, and attribution. Small wording fixes can happen directly on the PR; once it's approved and merged, GitHub Pages builds and publishes the post automatically.
 
 ## Style reference
 
@@ -85,17 +106,17 @@ Everything below is real Markdown, rendered exactly as it will look in your own 
 
 ### Headings
 
-Use `##` and `###` for section headers. For example: 
+Use `##` and `###` for section headers. For example:
 
 ## This is a level 2 heading.
 
 ### This is a level 3 heading.
 
-Every one of them shows up automatically in the "On this page" sidebar next to the article, in order, so structure your headings the way you'd want that outline to read. Don't use a single `#` anywhere in your body: that's reserved for the post title itself, which is rendered separately above your content, not something you write inline.
+When your post starts with `* TOC` and `{:toc}`, every `##` and `###` heading appears automatically in the **Contents** sidebar next to the article, in order, so structure your headings the way you want that outline to read. Don't use a single `#` in your body: that's reserved for the post title itself, which is rendered separately above your content.
 
 ### Text formatting
 
-**You can make your text bold**. *You can also make it italic*. `Inline code` and [links](https://github.com/systems-resarch-at-iba) work too.
+**You can make your text bold**. *You can also make it italic*. `Inline code` and [links](https://github.com/csair-iba) work too.
 
 ### Code blocks
 
@@ -114,7 +135,7 @@ You can also add quotes, as shown above using `>`.
 
 ### Images
 
-Put the image in `images/` as `.webp`, then reference it from your post like this:
+Put images in `images/` as `.webp` (for raster graphics and screenshots) or `.svg` (for vector diagrams), then reference them using the `/blogs/images/` path:
 
 ```markdown
 ![A short, real description of the image](/blogs/images/your-image.webp)
@@ -122,7 +143,7 @@ Put the image in `images/` as `.webp`, then reference it from your post like thi
 
 ![A sample image that reads Hello, World](/blogs/images/hello-world.webp)
 
-Write actual alt text describing what's in the image. "Diagram" or the filename isn't a description, and it's the only version of the image some readers get.
+SVG diagrams referenced this way are automatically inlined so they adapt to both light and dark themes. Always write real alt text describing what's in the image; "Diagram" or the filename isn't a description, and it's the only version of the image some readers get.
 
 ### Lists
 
@@ -158,7 +179,7 @@ Right-align numeric columns so the digits line up, and keep the header cells sho
 
 ### Math
 
-Rendered with KaTeX. Inline, using single dollar signs: the quadratic formula, $x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$, solves $ax^2 + bx + c = 0$ for $x$.
+Rendered with KaTeX whenever `math: true` is set in frontmatter. Inline, using single dollar signs: the quadratic formula, $x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$, solves $ax^2 + bx + c = 0$ for $x$.
 
 Block level, using double dollar signs on their own lines:
 

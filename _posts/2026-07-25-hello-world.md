@@ -8,7 +8,7 @@ tags: ["Announcements"]
 excerpt: "Who we are, and the kind of hands-on systems work you'll find on this blog."
 ---
 
-We're the Systems Research group at IBA: a handful of students and faculty who'd rather build the thing than just read about it. This blog is where we write about what we're building.
+We're CSAIR (Computer Systems and Artificial Intelligence Research) at IBA: a handful of students and faculty who'd rather build the thing than just read about it. This blog is where we write about what we're building.
 
 ## What "systems" means here
 
@@ -24,4 +24,4 @@ That's produced work spanning operating systems, computer architecture, and dist
 
 Posts here are technical, specific, and written by whoever actually did the work, not a summary of it written after the fact. Some will describe something finished. Some will describe something still in progress, or something that didn't pan out and why. If that's the kind of writing you're looking for, you're in the right place.
 
-Want to write one yourself? See [Writing for the Blog](/blog/writing-for-the-blog) for how to get started.
+Want to write one yourself? See [Writing for the Blog](/blogs/writing-for-the-blog/) for how to get started.
