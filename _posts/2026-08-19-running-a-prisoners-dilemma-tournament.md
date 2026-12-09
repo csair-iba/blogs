@@ -1,13 +1,15 @@
 ---
+layout: post
 title: "Running an Iterated Prisoner's Dilemma Tournament in a Classroom"
 date: "2026-08-19"
 author: muhammad-usman
 category: "Game Theory"
 tags: ["Game Theory", "Python", "Flask", "Sandboxing"]
 excerpt: "Students write Prisoner's Dilemma strategies, test them on their own laptops, and enter a class tournament. Updated for the October 2026 version of the tool."
-status: published
 ---
 
+* TOC
+{:toc}
 *Updated in October 2026. The app is now a one-click download, settings live inside it, and the OS Simulation averages many runs.*
 
 Everyone in a game theory course hears that Tit-for-Tat won Axelrod's tournaments. Almost nobody gets to try it. We wanted students to write a strategy, watch it lose to something a classmate wrote in four lines, and go back and fix it. So we built a tool for that.
@@ -64,7 +66,7 @@ The same function plays three different games.
 
 **OS Simulation** turns the function into a CPU scheduler. Cooperating means giving up the processor and defecting means holding on to it. A strategy that was a good citizen in 1v1 often turns out to be a poor scheduler, which surprises people.
 
-![The 1v1 results panel with ranking weight sliders, a leaderboard of four strategies, a weighted score bar chart, a points against cooperation scatter plot, a radar chart and a head-to-head grid where draws are marked with an equals sign.](/content-images/ipd-1v1-results-v2.webp)
+![The 1v1 results panel with ranking weight sliders, a leaderboard of four strategies, a weighted score bar chart, a points against cooperation scatter plot, a radar chart and a head-to-head grid where draws are marked with an equals sign.](/blogs/images/ipd-1v1-results-v2.webp)
 
 ## Making the results fair
 
@@ -72,7 +74,7 @@ Ranking by raw points rewards whoever played the most rounds, so the leaderboard
 
 The OS Simulation needed more care. Each run makes up a random set of tasks, and one run can be lucky. So each strategy now runs ten times on different task sets, and every number comes with a plus or minus range. If two strategies' ranges overlap, neither is clearly better, and the page says so. The app also warns when the simulated computer has more work than its cores can handle, because then the waiting times say more about the workload than about the scheduler.
 
-![OS Simulation results averaged over ten runs, with a plus or minus range next to every metric, a warning that the cores cannot keep up in three workloads, and charts comparing four strategies with a plain Round Robin baseline.](/content-images/ipd-os-simulation-v2.webp)
+![OS Simulation results averaged over ten runs, with a plus or minus range next to every metric, a warning that the cores cannot keep up in three workloads, and charts comparing four strategies with a plain Round Robin baseline.](/blogs/images/ipd-os-simulation-v2.webp)
 
 ## Practising and submitting
 

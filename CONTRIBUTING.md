@@ -11,15 +11,15 @@ Writers contribute from their own fork rather than a branch on this repo. That k
 - Write for someone who knows CS fundamentals but not the specific system you're covering. Explain the "why" behind a design decision, not just the "what."
 - Prefer concrete detail over generic statements. "Reduced page-fault latency from 40µs to 12µs by batching TLB shootdowns" beats "improved performance."
 - Keep code blocks minimal and runnable/representative. Trim anything that doesn't support the point being made.
-- It's fine to write about work that isn't finished (`status: draft`) or didn't pan out. A clearly-explained dead end is still useful.
+- It's fine to write about work that isn't finished (`published: false` or in `_drafts/`) or didn't pan out. A clearly-explained dead end is still useful.
 
 ## Before opening a PR
 
 - **Frontmatter is complete and accurate.** `excerpt` in particular: it's what shows up on the blog index and as the page's meta description, so make it count rather than leaving it as a placeholder sentence.
 - **`category`/`tags` match how the rest of the blog is organized.** Skim a couple of existing posts rather than inventing a new category for a one-off.
-- **Images are `.webp`, reasonably sized**, and have real alt text (not the filename).
-- **`author` is your actual slug.** If you don't have one yet, ask a maintainer. Don't merge a post under someone else's name or a placeholder.
-- **Proofread.** CI checks structure (frontmatter fields, image format), not writing quality. That's the reviewer's job, and yours before you ask for review.
+- **Images are `.webp` or `.svg`, reasonably sized**, live in `images/`, and have real alt text (not the filename).
+- **`author` matches `_data/authors.yml` (or your full name).** Add yourself to `_data/authors.yml` if you aren't listed yet.
+- **Preview locally** with `bundle exec jekyll serve` and proofread before opening a PR.
 
 ## Review expectations
 

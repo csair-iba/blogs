@@ -1,0 +1,18 @@
+/* The comment box: giscus's light theme, recolored to match CSAIR. */
+@import url("https://giscus.app/themes/light.css");
+
+main {
+  --color-canvas-default: #fdfdfd;
+  --color-canvas-overlay: #fdfdfd;
+  --color-canvas-subtle: #f4f7fb;
+  --color-canvas-inset: #f4f7fb;
+  --color-fg-default: #16202c;
+  --color-border-default: #e3e8ef;
+  --color-border-muted: #e3e8ef;
+  --color-accent-fg: #0386d6;
+  --color-accent-emphasis: #0386d6;
+  --color-btn-primary-bg: #0386d6;
+  --color-btn-primary-hover-bg: #0272b8;
+  --color-btn-primary-selected-bg: #0272b8;
+  --color-btn-primary-disabled-bg: #8fc9ec;
+}

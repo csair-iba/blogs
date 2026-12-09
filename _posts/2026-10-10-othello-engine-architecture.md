@@ -1,4 +1,6 @@
 ---
+layout: post
+math: true
 title: "Inside the Othello engine: bitboards, MCTS, and a self-play CNN"
 date: "2026-10-10"
 author: syed-taha
@@ -6,9 +8,10 @@ coAuthors: ["hamna-sajid", "hadiya-muneeb"]
 category: "Machine Learning Systems"
 tags: ["Othello", "MCTS", "Self-play", "AlphaZero", "Distillation", "C++"]
 excerpt: "From click to reply in about 100 milliseconds: bitboards, a CNN-guided tree search, an AVX2 forward pass, and the training behind the network."
-status: published
 ---
 
+* TOC
+{:toc}
 Click a square on the [Othello playground](/playground/othello) and a server on a single CPU core
 starts imagining the future.
 It grows a tree of positions, follows hundreds of promising lines through it, and answers with the
@@ -33,7 +36,7 @@ Every enclosed opponent disc flips to the mover's colour.
 A player without a legal move passes, and the game ends when neither player can move.
 The player with more discs wins.
 
-![Three Othello positions with the legal moves of the player to move marked by dots: the starting position, the position after d3, and a position after 12 plies](/content-images/othello-boards.webp)
+![Three Othello positions with the legal moves of the player to move marked by dots: the starting position, the position after d3, and a position after 12 plies](/blogs/images/othello-boards.webp)
 
 In each position, dots mark the squares where the player to move may play.
 The starting position offers four moves, the position after d3 leaves white three, and the position
@@ -83,7 +86,7 @@ One set of weights then plays both colours.
 The figure shows a position and its two bitboards.
 Squares are numbered row by row, so the square in row $r$ and column $c$ is bit $8r + c$.
 
-![A board position on the left, an arrow, and on the right the black and white bitboards as grids of ones and zeros with their hexadecimal values](/content-images/othello-bitboard.webp)
+![A board position on the left, an arrow, and on the right the black and white bitboards as grids of ones and zeros with their hexadecimal values](/blogs/images/othello-bitboard.webp)
 
 Shifting an integer moves every disc at once, and an AND with a mask clears the discs that left
 the board.
@@ -134,7 +137,7 @@ The mover has a disc on c, the opponent has discs on d and e, and the squares a,
 empty.
 The figure follows the sets row by row, and the yellow squares are the members of each set:
 
-![One row of the board with a black disc on c and white discs on d and e, and the sets S1, S2, S3, step(S6) and L marked in yellow, ending at the legal square f](/content-images/othello-legal-moves.webp)
+![One row of the board with a black disc on c and white discs on d and e, and the sets S1, S2, S3, step(S6) and L marked in yellow, ending at the legal square f](/blogs/images/othello-legal-moves.webp)
 
 The table lists the same sets as bits:
 
@@ -175,7 +178,7 @@ For $p$ = f and the direction West in the same row, $R_1$ is e, $R_2$ is d and e
 square, c, holds a disc of the mover, so d and e flip.
 A run that ends at an empty square or at the edge of the board does not flip.
 
-![The same row before black plays f, the sets R1 and R2 and the closing disc on c marked in yellow, and the row after the move with d and e flipped to black](/content-images/othello-flips.webp)
+![The same row before black plays f, the sets R1 and R2 and the closing disc on c marked in yellow, and the row after the move with d and e flipped to black](/blogs/images/othello-flips.webp)
 
 The eight directions differ only in a shift amount and a mask that clears the bits that wrapped
 around an edge of the board:
@@ -393,7 +396,7 @@ Each card lists how many moves it leaves out.
 The first tree is a 400-simulation search from the starting position.
 It shows the three most visited moves at each of two levels.
 
-![Search tree from the starting position, 400 simulations, best line d3 then c5](/content-images/othello-tree-opening.webp)
+![Search tree from the starting position, 400 simulations, best line d3 then c5](/blogs/images/othello-tree-opening.webp)
 
 The starting position has four legal moves, and the symmetry of the board makes them equivalent.
 The network is not exactly symmetric, though, so the search does not treat them equally: d3
@@ -407,7 +410,7 @@ All averages sit near zero (black +0.06 at the root), which fits a balanced open
 The second figure is a 1,500-simulation search from the position after e6 and f4, with black to
 move.
 
-![Search tree after e6 and f4 with a dashed edge joining two move orders to one position](/content-images/othello-tree-transposition.webp)
+![Search tree after e6 and f4 with a dashed edge joining two move orders to one position](/blogs/images/othello-tree-transposition.webp)
 
 The dashed purple edge marks a position that the search had already reached by another route.
 Black plays c3, white c4 and black d3, or black plays d3, white c4 and black c3, and both orders
@@ -419,7 +422,7 @@ The network evaluated it once.
 
 The third tree is a 1,500-simulation search after 52 plies of a balanced game, with black to move.
 
-![Search tree after 52 plies, 1,500 simulations, best line a8 h7 g5 e1](/content-images/othello-tree-endgame.webp)
+![Search tree after 52 plies, 1,500 simulations, best line a8 h7 g5 e1](/blogs/images/othello-tree-endgame.webp)
 
 Few moves remain, and the search behaves accordingly.
 The root gives a8 1,473 of its 1,500 visits, and the average outcome along the best line stays

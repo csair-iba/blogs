@@ -1,0 +1,81 @@
+---
+layout: default
+---
+<div class="home">
+  <header class="home-header">
+    <h1 class="post-list-heading">{{ page.list_title | default: "Blog" }}</h1>
+    {{ content }}
+  </header>
+
+  <ul class="post-list">
+    {% for post in site.posts %}
+      {% assign words = post.content | strip_html | number_of_words %}
+      {% assign minutes = words | plus: 119 | divided_by: 238 | at_least: 1 %}
+      {% assign author_info = site.data.authors[post.author] %}
+      {% assign author_name = author_info.name | default: post.author %}
+      <li>
+        <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <div class="post-meta">
+          <span>{{ post.date | date: "%b %-d, %Y" }}</span>
+          {% if author_name %}
+            <span>
+              {{- author_name -}}
+              {%- if post.coAuthors and post.coAuthors.size > 0 -%}
+                {%- for co in post.coAuthors -%}
+                  {%- assign co_info = site.data.authors[co] -%}
+                  , {{ co_info.name | default: co }}
+                {%- endfor -%}
+              {%- endif -%}
+            </span>
+          {% endif %}
+          {% if post.category %}<span>{{ post.category }}</span>{% endif %}
+          <span>{{ minutes }} min read</span>
+        </div>
+        <p>
+          {{ post.excerpt | strip_html }}
+          <a class="read-more" href="{{ post.url | relative_url }}">Read&nbsp;more&nbsp;&rarr;</a>
+        </p>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <nav class="pager" aria-label="Pages" hidden>
+    <button type="button" data-step="-1">&larr; Previous</button>
+    <span class="pager-info"></span>
+    <button type="button" data-step="1">Next &rarr;</button>
+  </nav>
+</div>
+
+<script>
+  (function () {
+    var size = 8;
+    var posts = document.querySelectorAll(".post-list > li");
+    var pager = document.querySelector(".pager");
+    var total = Math.ceil(posts.length / size);
+    var page = 1;
+    if (total < 2) return;
+
+    var previous = pager.querySelector('[data-step="-1"]');
+    var next = pager.querySelector('[data-step="1"]');
+
+    function show() {
+      posts.forEach(function (post, i) {
+        post.hidden = Math.floor(i / size) !== page - 1;
+      });
+      pager.querySelector(".pager-info").textContent = "Page " + page + " of " + total;
+      previous.disabled = page === 1;
+      next.disabled = page === total;
+    }
+
+    pager.addEventListener("click", function (event) {
+      var button = event.target.closest("button");
+      if (!button) return;
+      page += Number(button.dataset.step);
+      show();
+      document.querySelector(".post-list-heading").scrollIntoView();
+    });
+
+    pager.hidden = false;
+    show();
+  })();
+</script>

@@ -1,5 +1,6 @@
+vendor/
+.bundle/
+_site/
+.jekyll-cache/
+Gemfile.lock
 .DS_Store
-Thumbs.db
-*.swp
-.vscode/
-.idea/

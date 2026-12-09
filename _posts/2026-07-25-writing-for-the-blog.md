@@ -1,13 +1,16 @@
 ---
+layout: post
+math: true
 title: "Writing for the Blog"
 date: "2026-07-25"
 author: syed-taha
 category: "Announcements"
 tags: ["Announcements"]
 excerpt: "How to fork, write, and submit a post, and a full reference for the Markdown this blog renders, including math."
-status: published
 ---
 
+* TOC
+{:toc}
 If you've got something worth writing about, here's the whole path: how the post you're reading right now got published, how to write your own, and a reference for everything you can put in it.
 
 ## How posts get here
@@ -114,10 +117,10 @@ You can also add quotes, as shown above using `>`.
 Put the image in `images/` as `.webp`, then reference it from your post like this:
 
 ```markdown
-![A short, real description of the image](/content-images/your-image.webp)
+![A short, real description of the image](/blogs/images/your-image.webp)
 ```
 
-![A sample image that reads Hello, World](/content-images/hello-world.webp)
+![A sample image that reads Hello, World](/blogs/images/hello-world.webp)
 
 Write actual alt text describing what's in the image. "Diagram" or the filename isn't a description, and it's the only version of the image some readers get.
 

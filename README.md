@@ -1,62 +1,48 @@
-# Systems Research @ IBA: Blog
+# CSAIR Blog
 
-Source for the Systems Research @ IBA blog. There's no CMS: you write a Markdown file, open a pull request, and once it's reviewed and merged, it gets published.
+Jekyll + GitHub Pages blog for **CSAIR (Computer Systems and Artificial Intelligence Research)** at IBA, served at `https://csair-iba.github.io/blogs/`.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for writing style and review expectations.
+## Local preview
+
+```bash
+bundle config set --local path vendor/bundle
+bundle install
+bundle exec jekyll serve --livereload
+```
+
+Then open [http://127.0.0.1:4000/blogs/](http://127.0.0.1:4000/blogs/).
 
 ## Writing a post
 
-1. Add a file at `posts/your-post-slug.md`. The filename becomes the post's URL, so keep it lowercase and hyphen-separated (e.g. `posts/optimizing-cache-coherency.md`).
-2. Start the file with frontmatter, then the post body in plain Markdown:
+1. Add a Markdown file in `_posts/` named `YYYY-MM-DD-your-slug.md`:
 
 ```yaml
 ---
+layout: post
 title: "Your Post Title"
-date: "2026-01-01"
-author: your-author-slug
+date: "2026-12-09"
+author: syed-taha
 category: "Operating Systems"
-tags: ["Linux", "Scheduling"]
-excerpt: "One or two sentences, ~160 characters. Shown on the blog index."
-status: published
+excerpt: "One or two sentences summarizing the post."
+math: false
 ---
 
-Your post body goes here, in Markdown. Raw HTML is also allowed and
-rendered as-is.
+* TOC
+{:toc}
+
+Your post content here.
 ```
 
-| Field | Notes |
-|---|---|
-| `title` | Post title |
-| `date` | `YYYY-MM-DD` |
-| `author` | Your author slug. Ask a maintainer if you don't have one yet |
-| `coAuthors` | Optional. A list of the slugs of further authors, e.g. `["author-one", "author-two"]` |
-| `category` | One of the site's existing categories (check the blog for current ones) |
-| `tags` | A short list, however many are actually relevant |
-| `excerpt` | ~160 characters, shown on the blog index and used as the meta description |
-| `status` | `published` or `draft`. Drafts don't appear on the live site, so you can merge a draft and finish it later |
+2. Place images in `images/` and reference them as `/blogs/images/your-image.webp`.
+3. Set `math: true` in frontmatter if your post uses KaTeX (`$...$` or `$$...$$`).
+4. Add yourself to `_data/authors.yml` if you are a new author (or write your full name directly in `author:`).
+5. Push or open a pull request to `main`. GitHub Pages builds and deploys automatically.
 
-### Adding an image
+<!-- 
+## Enabling Giscus comments
 
-Put it in `images/`, as `.webp` (CI will reject anything else). Reference it from your post as `/content-images/your-image.webp`:
-
-```markdown
-![Alt text describing the image](/content-images/your-image.webp)
-```
-
-## Submitting
-
-1. Fork this repository.
-2. Clone your fork:
-   ```bash
-   git clone git@github.com:your-username/blog.git
-   cd blog
-   ```
-3. Write your post (and any images), then commit and push to your fork:
-   ```bash
-   git add posts/your-post-slug.md images/your-image.webp
-   git commit -m "Add post: Your Post Title"
-   git push
-   ```
-4. Open a pull request from your fork into this repo's `main`.
-
-CI checks your frontmatter and image formats automatically; a maintainer reviews the content itself. Once it's approved and merged, it's published to the live site.
+1. Enable **Discussions** in `csair-iba/blogs` (`Settings > General > Features > Discussions`).
+2. Install the [giscus GitHub app](https://github.com/apps/giscus) on `csair-iba/blogs`.
+3. Go to [giscus.app](https://giscus.app), enter `csair-iba/blogs`, select the `Announcements` category, and copy the `data-category-id`.
+4. Paste it into `giscus.category_id` in `_config.yml`. 
+-->

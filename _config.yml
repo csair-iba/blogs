@@ -1,0 +1,39 @@
+title: CSAIR
+author: CSAIR
+description: Computer Systems and Artificial Intelligence Research at IBA.
+github_username: csair-iba
+url: https://csair-iba.github.io
+baseurl: /blogs
+theme: minima
+permalink: /:title/
+
+kramdown:
+  toc_levels: 2..3
+  math_engine: null
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
+
+# Giscus comments (enable GitHub Discussions on csair-iba/blogs, install the
+# giscus app, and paste the category_id from https://giscus.app below).
+giscus:
+  repo: csair-iba/blogs
+  repo_id: R_kgDOTijKxA
+  category: Announcements
+  category_id: DIC_kwDOTijKxM4DNFFY
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - CONTRIBUTING.md
+  - vendor/

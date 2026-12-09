@@ -1,11 +1,11 @@
 ---
+layout: post
 title: "Hello, World!"
 date: "2026-07-25"
 author: syed-taha
 category: "Announcements"
 tags: ["Announcements"]
 excerpt: "Who we are, and the kind of hands-on systems work you'll find on this blog."
-status: published
 ---
 
 We're the Systems Research group at IBA: a handful of students and faculty who'd rather build the thing than just read about it. This blog is where we write about what we're building.
