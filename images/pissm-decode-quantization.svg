@@ -1,0 +1,39 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 520' class='pissm-dec'>
+  <style>
+    .pissm-dec text { font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .pissm-dec .card-bg { fill: var(--tint, #f8fafc); stroke: var(--rule, #e2e8f0); stroke-width: 1; }
+    .pissm-dec .box-surface { fill: var(--card, #ffffff); stroke: var(--rule, #cbd5e1); stroke-width: 1.5; }
+    .pissm-dec .box-sub { fill: var(--tint, #f1f5f9); stroke: var(--rule, #cbd5e1); stroke-width: 1; }
+    .pissm-dec .box-orch { fill: var(--accent, #0386d6); fill-opacity: 0.11; stroke: var(--accent, #0386d6); stroke-width: 1.5; }
+    .pissm-dec .box-blue { fill: var(--accent, #0386d6); fill-opacity: 0.15; stroke: var(--accent, #0386d6); stroke-width: 1.6; }
+    .pissm-dec .box-teal { fill: #0d9488; fill-opacity: 0.16; stroke: #0d9488; stroke-width: 1.6; }
+    .pissm-dec .box-amber { fill: #d97706; fill-opacity: 0.16; stroke: #d97706; stroke-width: 1.6; }
+    .pissm-dec .box-wait { fill: none; stroke: var(--rule, #cbd5e1); stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .pissm-dec .txt-ink { fill: var(--ink, #0f172a); }
+    .pissm-dec .txt-muted { fill: var(--ink-soft, #475569); }
+    .pissm-dec .txt-accent { fill: var(--accent, #0386d6); }
+    .pissm-dec .txt-teal { fill: #0d9488; }
+    .pissm-dec .txt-amber { fill: #d97706; }
+    .pissm-dec .axis-line { stroke: var(--rule, #cbd5e1); stroke-width: 1.5; }
+    .pissm-dec .grid-line { stroke: var(--rule, #e2e8f0); stroke-width: 1; stroke-dasharray: 4 5; }
+    .pissm-dec .lifeline { stroke: var(--rule, #cbd5e1); stroke-width: 1.8; stroke-dasharray: 6 5; }
+    .pissm-dec .stroke-ink { stroke: var(--ink, #0f172a); }
+    .pissm-dec .stroke-accent { stroke: var(--accent, #0386d6); }
+    .pissm-dec .stroke-teal { stroke: #0d9488; }
+    .pissm-dec .stroke-amber { stroke: #d97706; }
+    .pissm-dec .bar-muted { fill: var(--ink-soft, #64748b); opacity: 0.72; }
+    .pissm-dec .bar-accent { fill: var(--accent, #0386d6); }
+    .pissm-dec .bar-teal { fill: #0d9488; }
+    :root[data-theme="dark"] .pissm-dec .box-teal { fill: #2dd4bf; fill-opacity: 0.16; stroke: #2dd4bf; }
+    :root[data-theme="dark"] .pissm-dec .box-amber { fill: #fbbf24; fill-opacity: 0.16; stroke: #fbbf24; }
+    :root[data-theme="dark"] .pissm-dec .txt-teal, :root[data-theme="dark"] .pissm-dec .bar-teal { fill: #2dd4bf; }
+    :root[data-theme="dark"] .pissm-dec .txt-amber { fill: #fbbf24; }
+    :root[data-theme="dark"] .pissm-dec .stroke-teal { stroke: #2dd4bf; }
+    :root[data-theme="dark"] .pissm-dec .stroke-amber { stroke: #fbbf24; }
+  </style>
+  <g class='pissm-dec'>
+  
+  <rect class='card-bg' fill='#f8fafc' stroke='#e2e8f0' x='1' y='1' width='1098' height='518' rx='12'/>
+  <text x='550' y='42' font-size='23' class='txt-ink' fill='#0f172a' text-anchor='middle' font-weight='700'>Smaller weights decode faster (Mamba 130M, one thread)</text><line x1='130' y1='420' x2='970' y2='420' class='axis-line' stroke='#cbd5e1'/><line x1='130' y1='420.0' x2='970' y2='420.0' class='grid-line' stroke='#e2e8f0'/><text x='116' y='425.0' font-size='15' class='txt-muted' fill='#475569' text-anchor='end' font-weight='normal'>0</text><line x1='130' y1='325.7' x2='970' y2='325.7' class='grid-line' stroke='#e2e8f0'/><text x='116' y='330.7' font-size='15' class='txt-muted' fill='#475569' text-anchor='end' font-weight='normal'>20</text><line x1='130' y1='231.4' x2='970' y2='231.4' class='grid-line' stroke='#e2e8f0'/><text x='116' y='236.4' font-size='15' class='txt-muted' fill='#475569' text-anchor='end' font-weight='normal'>40</text><line x1='130' y1='137.1' x2='970' y2='137.1' class='grid-line' stroke='#e2e8f0'/><text x='116' y='142.1' font-size='15' class='txt-muted' fill='#475569' text-anchor='end' font-weight='normal'>60</text><text x='40' y='255.0' font-size='15' class='txt-muted' fill='#475569' text-anchor='middle' font-weight='normal' transform='rotate(-90 40 255.0)'>decode (tokens per second)</text><rect x='210.0' y='330.4' width='120' height='89.6' rx='6' class='bar-muted' fill='#64748b'/><text x='270.0' y='318.4' font-size='20' class='txt-ink' fill='#0f172a' text-anchor='middle' font-weight='700'>19</text><text x='270.0' y='452' font-size='20' class='txt-ink' fill='#0f172a' text-anchor='middle' font-weight='700'>f32</text><text x='270.0' y='478' font-size='15.5' class='txt-muted' fill='#475569' text-anchor='middle' font-weight='normal'>517 MB of weights</text><rect x='490.0' y='160.7' width='120' height='259.3' rx='6' class='bar-accent' fill='#0386d6'/><text x='550.0' y='148.7' font-size='20' class='txt-ink' fill='#0f172a' text-anchor='middle' font-weight='700'>55</text><text x='550.0' y='452' font-size='20' class='txt-ink' fill='#0f172a' text-anchor='middle' font-weight='700'>q8</text><text x='550.0' y='478' font-size='15.5' class='txt-muted' fill='#475569' text-anchor='middle' font-weight='normal'>145 MB of weights</text><rect x='770.0' y='137.1' width='120' height='282.9' rx='6' class='bar-teal' fill='#0d9488'/><text x='830.0' y='125.1' font-size='20' class='txt-ink' fill='#0f172a' text-anchor='middle' font-weight='700'>60</text><text x='830.0' y='452' font-size='20' class='txt-ink' fill='#0f172a' text-anchor='middle' font-weight='700'>q4</text><text x='830.0' y='478' font-size='15.5' class='txt-muted' fill='#475569' text-anchor='middle' font-weight='normal'>103 MB of weights</text>
+  </g>
+</svg>

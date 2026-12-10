@@ -77,7 +77,7 @@ layout: default
         if (svg.nodeName !== "svg") return;
         svg.removeAttribute("width");
         svg.removeAttribute("height");
-        svg.setAttribute("class", "diagram");
+        svg.classList.add("diagram");
         svg.setAttribute("role", "img");
         svg.setAttribute("aria-label", img.alt);
         img.replaceWith(document.importNode(svg, true));

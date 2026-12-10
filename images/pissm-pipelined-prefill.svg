@@ -1,21 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 285">
   <style>
-    text { font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .bg-card { fill: var(--tint, #f8fafc); stroke: var(--rule, #e2e8f0); stroke-width: 1; }
-    .lane-rule { stroke: var(--rule, #e2e8f0); stroke-width: 1; stroke-dasharray: 4 4; }
-    .axis-rule { stroke: var(--ink-soft, #64748b); stroke-width: 1; }
-    .title { fill: var(--ink, #0f172a); font-size: 14px; font-weight: 600; }
-    .label { fill: var(--ink, #0f172a); font-size: 12.5px; font-weight: 600; }
-    .sub { fill: var(--ink-soft, #475569); font-size: 11px; font-weight: 400; }
-    .chunk-text { fill: var(--ink, #0f172a); font-size: 11.5px; font-weight: 600; }
-    .c1 { fill: rgba(3, 134, 214, 0.16); stroke: var(--accent, #0386d6); stroke-width: 1.25; }
-    .c2 { fill: rgba(13, 148, 136, 0.16); stroke: #0d9488; stroke-width: 1.25; }
-    .c3 { fill: rgba(217, 119, 6, 0.16); stroke: #d97706; stroke-width: 1.25; }
-    .c4 { fill: rgba(124, 58, 237, 0.15); stroke: #7c3aed; stroke-width: 1.25; }
-    .wait { fill: none; stroke: var(--rule, #cbd5e1); stroke-width: 1; stroke-dasharray: 3 3; }
-    .arrow-head { fill: var(--ink-soft, #64748b); }
+    .pissm-pf text { font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .pissm-pf .bg-card { fill: var(--tint, #f8fafc); stroke: var(--rule, #e2e8f0); stroke-width: 1; }
+    .pissm-pf .lane-rule { stroke: var(--rule, #e2e8f0); stroke-width: 1; stroke-dasharray: 4 4; }
+    .pissm-pf .axis-rule { stroke: var(--ink-soft, #64748b); stroke-width: 1; }
+    .pissm-pf .title { fill: var(--ink, #0f172a); font-size: 14px; font-weight: 600; }
+    .pissm-pf .label { fill: var(--ink, #0f172a); font-size: 12.5px; font-weight: 600; }
+    .pissm-pf .sub { fill: var(--ink-soft, #475569); font-size: 11px; font-weight: 400; }
+    .pissm-pf .chunk-text { fill: var(--ink, #0f172a); font-size: 11.5px; font-weight: 600; }
+    .pissm-pf .c1 { fill: var(--accent, #0386d6); fill-opacity: 0.16; stroke: var(--accent, #0386d6); stroke-width: 1.25; }
+    .pissm-pf .c2 { fill: #0d9488; fill-opacity: 0.16; stroke: #0d9488; stroke-width: 1.25; }
+    .pissm-pf .c3 { fill: #d97706; fill-opacity: 0.16; stroke: #d97706; stroke-width: 1.25; }
+    .pissm-pf .c4 { fill: #7c3aed; fill-opacity: 0.15; stroke: #7c3aed; stroke-width: 1.25; }
+    :root[data-theme="dark"] .pissm-pf .c2 { fill: #2dd4bf; stroke: #2dd4bf; }
+    :root[data-theme="dark"] .pissm-pf .c3 { fill: #fbbf24; stroke: #fbbf24; }
+    :root[data-theme="dark"] .pissm-pf .c4 { fill: #a78bfa; stroke: #a78bfa; }
+    .pissm-pf .wait { fill: none; stroke: var(--rule, #cbd5e1); stroke-width: 1; stroke-dasharray: 3 3; }
+    .pissm-pf .arrow-head { fill: var(--ink-soft, #64748b); }
   </style>
 
+  <g class="pissm-pf">
   <rect class="bg-card" fill="#f8fafc" stroke="#e2e8f0" x="1" y="1" width="758" height="283" rx="8"/>
 
   <text class="title" fill="#0f172a" x="24" y="30">Pipelined prefill across three workers (four 64-token chunks)</text>
@@ -91,4 +95,5 @@
   <text class="sub" fill="#475569" x="672.5" y="251" text-anchor="middle">t6</text>
 
   <text class="sub" fill="#475569" x="435" y="271" text-anchor="middle">All three workers compute in parallel during t3 and t4; the LM head runs only on the final chunk</text>
+  </g>
 </svg>

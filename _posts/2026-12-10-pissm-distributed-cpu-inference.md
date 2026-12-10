@@ -43,7 +43,7 @@ For a single request, the two boards still execute sequentially. On this two-boa
 
 When multiple pieces of work are in flight, both boards compute at the same time:
 
-![Sequence diagram of two-board pipeline overlap on Qwen2.5-3B in q8 across Orchestrator, Worker 1 (layers 0 to 17), and Worker 2 (layers 18 to 35): Request A runs on Worker 1 from 0 to 141 ms while Worker 2 waits, then Request A moves to Worker 2 as Request B starts on Worker 1 from 141 to 282 ms, and Request C starts on Worker 1 as Request B moves to Worker 2 from 282 to 423 ms while sampled tokens return](/blogs/images/pissm-two-board-sequence.webp)
+![Sequence diagram of two-board pipeline overlap on Qwen2.5-3B in q8 across Orchestrator, Worker 1 (layers 0 to 17), and Worker 2 (layers 18 to 35): Request A runs on Worker 1 from 0 to 141 ms while Worker 2 waits, then Request A moves to Worker 2 as Request B starts on Worker 1 from 141 to 282 ms, and Request C starts on Worker 1 as Request B moves to Worker 2 from 282 to 423 ms while sampled tokens return](/blogs/images/pissm-two-board-sequence.svg)
 
 Once the pipeline fills, both boards run concurrently instead of taking turns. The same overlap applies inside a single long prompt when it is split into 64-token chunks: Worker 2 processes chunk 1 while Worker 1 starts chunk 2. Combined with per-worker weight-read batching, four concurrent streams on this two-board cluster reach 11.0 tokens/s in aggregate, more than triple the single-request rate of 3.54 tokens/s.
 
@@ -51,7 +51,7 @@ Once the pipeline fills, both boards run concurrently instead of taking turns. T
 
 PiSSM divides responsibilities between one orchestrator and any number of worker nodes. The orchestrator maintains a live registry of worker heartbeats, plans layer splits from each node's free memory, and exposes the HTTP API (`/infer`, `/v1/completions`, `/v1/chat/completions`, health probes, and Prometheus metrics). Workers load their assigned slice of layers into a native C++17 shard and communicate with each other over gRPC.
 
-![Architecture of PiSSM splitting a 36-layer model across three workers under one orchestrator: the orchestrator sends a request to Worker 1, activations flow forward from Worker 1 through Worker 2 to Worker 3, Worker 3 samples the token id and returns it directly to Worker 1, and Worker 1 streams tokens back to the orchestrator](/blogs/images/pissm-pipeline.webp)
+![Architecture of PiSSM splitting a 36-layer model across three workers under one orchestrator: the orchestrator sends a request to Worker 1, activations flow forward from Worker 1 through Worker 2 to Worker 3, Worker 3 samples the token id and returns it directly to Worker 1, and Worker 1 streams tokens back to the orchestrator](/blogs/images/pissm-pipeline.svg)
 
 Two design choices keep per-token overhead low. First, the worker owning the first shard runs the token loop itself and streams tokens back to the orchestrator, so the orchestrator stays off the per-token critical path. Second, the last worker owns the final normalization, language model head, and sampler. It sends back a single sampled token ID rather than a full vocabulary logit vector. When a model fits on a single board, the dispatcher puts every layer on that board and avoids network hops between tokens altogether.
 
@@ -100,7 +100,7 @@ Scaling linearly from the 3B memory measurements gives rough upper bounds for a 
 
 Across all five smaller models on the Raspberry Pi 5 cluster, adding boards cuts time to first token (TTFT) on long prompts and slightly slows single-request decoding.
 
-![Grouped bar charts comparing 1, 2, and 3 Raspberry Pi 5 boards across Mamba 130M, Mamba 370M, Mamba 1.4B, SmolLM2, and TinyLlama in q8: time to first token drops to 39 to 47 percent of single-board latency on three boards, while decode speed stays flat or falls to 72 to 97 percent](/blogs/images/pissm-cluster-scaling.webp)
+![Grouped bar charts comparing 1, 2, and 3 Raspberry Pi 5 boards across Mamba 130M, Mamba 370M, Mamba 1.4B, SmolLM2, and TinyLlama in q8: time to first token drops to 39 to 47 percent of single-board latency on three boards, while decode speed stays flat or falls to 72 to 97 percent](/blogs/images/pissm-cluster-scaling.svg)
 
 Every row below uses `q8` weights, greedy decoding of 64 new tokens, and a 367-token prompt (441 tokens for TinyLlama). "Saved state" is the second turn of a conversation served from the prefix cache. "4 streams" is aggregate throughput across four simultaneous 32-token requests.
 
@@ -176,7 +176,7 @@ PiSSM stores large projection matrices in blocks of 32 weights, each paired with
 
 Small, sensitive tensors stay at higher precision. RMSNorm weights, biases, the Mamba $A$ and $D$ parameters, and the 1D convolution kernel stay in `f32`. In `q4` mode, the embedding, language model head, Mamba `x_proj`, and transformer key/value projections stay in `q8`, while the Mamba time-step projection stays in `f32`. When a node owns both a tied embedding and the language model head, the matrix is stored once.
 
-![Bar chart of Mamba 130M single-thread decode speed by weight format on x86: f32 at 517 MB decodes at 19 tokens per second, q8 at 145 MB reaches 55 tokens per second, and q4 at 103 MB reaches 60 tokens per second](/blogs/images/pissm-decode-quantization.webp)
+![Bar chart of Mamba 130M single-thread decode speed by weight format on x86: f32 at 517 MB decodes at 19 tokens per second, q8 at 145 MB reaches 55 tokens per second, and q4 at 103 MB reaches 60 tokens per second](/blogs/images/pissm-decode-quantization.svg)
 
 The chart above shows the bandwidth effect directly on one core of an Intel Core i5-1035G1 (AVX2): cutting Mamba-130M weights from 517 MB (`f32`) to 145 MB (`q8`) raises single-thread decode from 19 to 55 tokens/s (a 2.9x jump), and `q4` (103 MB) reaches 60 tokens/s. On a Raspberry Pi 5 with four threads, the same model reaches 67 tokens/s in `q8` and 95 tokens/s in `q4` inside the standalone engine benchmark.
 
