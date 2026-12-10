@@ -58,6 +58,14 @@ layout: default
 </article>
 
 <script>
+  document.querySelectorAll('.post-content table').forEach(function (table) {
+    if (table.parentElement && table.parentElement.classList.contains('table-wrap')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    table.parentNode.insertBefore(wrap, table);
+    wrap.appendChild(table);
+  });
+
   document.querySelectorAll('.post-content img[src$=".svg"]').forEach(function (img) {
     fetch(img.src)
       .then(function (response) {

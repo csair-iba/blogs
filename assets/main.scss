@@ -479,14 +479,39 @@ code {
     border-radius: 6px;
   }
 
-  table {
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
+  .table-wrap {
+    width: 100%;
     overflow-x: auto;
+    margin: 1.5rem 0;
+
+    table {
+      margin: 0;
+    }
+  }
+
+  table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
     color: var(--ink);
+
+    th,
+    td {
+      padding: 0.45rem 0.65rem;
+    }
+
+    th {
+      font-weight: 600;
+      vertical-align: bottom;
+    }
+
+    td[style*="text-align: right"] {
+      white-space: nowrap;
+    }
   }
 
   :not(pre) > code {
@@ -567,7 +592,7 @@ code {
 @media (max-width: 600px) {
   .post-content table th,
   .post-content table td {
-    padding: 0.4rem 0.7rem;
+    padding: 0.4rem 0.6rem;
     white-space: nowrap;
   }
 }
@@ -587,6 +612,17 @@ table tr:nth-child(even) {
 
 blockquote {
   color: var(--muted);
+  font-size: 0.925rem;
+  font-style: normal;
+  letter-spacing: normal;
+  line-height: 1.65;
+  border-left: 3px solid var(--line);
+  padding: 0.15rem 0 0.15rem 1rem;
+  margin: 1.25rem 0;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
 }
 
 blockquote,
