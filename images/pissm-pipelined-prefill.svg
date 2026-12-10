@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 285">
+  <style>
+    text { font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .bg-card { fill: var(--tint, #f8fafc); stroke: var(--rule, #e2e8f0); stroke-width: 1; }
+    .lane-rule { stroke: var(--rule, #e2e8f0); stroke-width: 1; stroke-dasharray: 4 4; }
+    .axis-rule { stroke: var(--ink-soft, #64748b); stroke-width: 1; }
+    .title { fill: var(--ink, #0f172a); font-size: 14px; font-weight: 600; }
+    .label { fill: var(--ink, #0f172a); font-size: 12.5px; font-weight: 600; }
+    .sub { fill: var(--ink-soft, #475569); font-size: 11px; font-weight: 400; }
+    .chunk-text { fill: var(--ink, #0f172a); font-size: 11.5px; font-weight: 600; }
+    .c1 { fill: rgba(3, 134, 214, 0.16); stroke: var(--accent, #0386d6); stroke-width: 1.25; }
+    .c2 { fill: rgba(13, 148, 136, 0.16); stroke: #0d9488; stroke-width: 1.25; }
+    .c3 { fill: rgba(217, 119, 6, 0.16); stroke: #d97706; stroke-width: 1.25; }
+    .c4 { fill: rgba(124, 58, 237, 0.15); stroke: #7c3aed; stroke-width: 1.25; }
+    .wait { fill: none; stroke: var(--rule, #cbd5e1); stroke-width: 1; stroke-dasharray: 3 3; }
+    .arrow-head { fill: var(--ink-soft, #64748b); }
+  </style>
+
+  <rect class="bg-card" fill="#f8fafc" stroke="#e2e8f0" x="1" y="1" width="758" height="283" rx="8"/>
+
+  <text class="title" fill="#0f172a" x="24" y="30">Pipelined prefill across three workers (four 64-token chunks)</text>
+
+  <line class="lane-rule" stroke="#e2e8f0" x1="150" y1="48" x2="150" y2="226"/>
+  <line class="lane-rule" stroke="#e2e8f0" x1="245" y1="48" x2="245" y2="226"/>
+  <line class="lane-rule" stroke="#e2e8f0" x1="340" y1="48" x2="340" y2="226"/>
+  <line class="lane-rule" stroke="#e2e8f0" x1="435" y1="48" x2="435" y2="226"/>
+  <line class="lane-rule" stroke="#e2e8f0" x1="530" y1="48" x2="530" y2="226"/>
+  <line class="lane-rule" stroke="#e2e8f0" x1="625" y1="48" x2="625" y2="226"/>
+  <line class="lane-rule" stroke="#e2e8f0" x1="720" y1="48" x2="720" y2="226"/>
+
+  <text class="label" fill="#0f172a" x="24" y="79">Worker 1</text>
+  <text class="sub" fill="#475569" x="24" y="95">layers 0 to 11</text>
+
+  <rect class="c1" fill="#d9eefb" stroke="#0386d6" x="154" y="60" width="87" height="40" rx="5"/>
+  <text class="chunk-text" fill="#0f172a" x="197.5" y="84" text-anchor="middle">Chunk 1</text>
+
+  <rect class="c2" fill="#d7f2ef" stroke="#0d9488" x="249" y="60" width="87" height="40" rx="5"/>
+  <text class="chunk-text" fill="#0f172a" x="292.5" y="84" text-anchor="middle">Chunk 2</text>
+
+  <rect class="c3" fill="#fbead3" stroke="#d97706" x="344" y="60" width="87" height="40" rx="5"/>
+  <text class="chunk-text" fill="#0f172a" x="387.5" y="84" text-anchor="middle">Chunk 3</text>
+
+  <rect class="c4" fill="#ece2fd" stroke="#7c3aed" x="439" y="60" width="87" height="40" rx="5"/>
+  <text class="chunk-text" fill="#0f172a" x="482.5" y="84" text-anchor="middle">Chunk 4</text>
+
+  <text class="label" fill="#0f172a" x="24" y="137">Worker 2</text>
+  <text class="sub" fill="#475569" x="24" y="153">layers 12 to 23</text>
+
+  <rect class="wait" fill="none" stroke="#cbd5e1" x="154" y="118" width="87" height="40" rx="5"/>
+  <text class="sub" fill="#475569" x="197.5" y="142" text-anchor="middle">waiting</text>
+
+  <rect class="c1" fill="#d9eefb" stroke="#0386d6" x="249" y="118" width="87" height="40" rx="5"/>
+  <text class="chunk-text" fill="#0f172a" x="292.5" y="142" text-anchor="middle">Chunk 1</text>
+
+  <rect class="c2" fill="#d7f2ef" stroke="#0d9488" x="344" y="118" width="87" height="40" rx="5"/>
+  <text class="chunk-text" fill="#0f172a" x="387.5" y="142" text-anchor="middle">Chunk 2</text>
+
+  <rect class="c3" fill="#fbead3" stroke="#d97706" x="439" y="118" width="87" height="40" rx="5"/>
+  <text class="chunk-text" fill="#0f172a" x="482.5" y="142" text-anchor="middle">Chunk 3</text>
+
+  <rect class="c4" fill="#ece2fd" stroke="#7c3aed" x="534" y="118" width="87" height="40" rx="5"/>
+  <text class="chunk-text" fill="#0f172a" x="577.5" y="142" text-anchor="middle">Chunk 4</text>
+
+  <text class="label" fill="#0f172a" x="24" y="195">Worker 3</text>
+  <text class="sub" fill="#475569" x="24" y="211">layers 24 to 35</text>
+
+  <rect class="wait" fill="none" stroke="#cbd5e1" x="154" y="176" width="182" height="40" rx="5"/>
+  <text class="sub" fill="#475569" x="245" y="200" text-anchor="middle">waiting</text>
+
+  <rect class="c1" fill="#d9eefb" stroke="#0386d6" x="344" y="176" width="87" height="40" rx="5"/>
+  <text class="chunk-text" fill="#0f172a" x="387.5" y="200" text-anchor="middle">Chunk 1</text>
+
+  <rect class="c2" fill="#d7f2ef" stroke="#0d9488" x="439" y="176" width="87" height="40" rx="5"/>
+  <text class="chunk-text" fill="#0f172a" x="482.5" y="200" text-anchor="middle">Chunk 2</text>
+
+  <rect class="c3" fill="#fbead3" stroke="#d97706" x="534" y="176" width="87" height="40" rx="5"/>
+  <text class="chunk-text" fill="#0f172a" x="577.5" y="200" text-anchor="middle">Chunk 3</text>
+
+  <rect class="c4" fill="#ece2fd" stroke="#7c3aed" x="629" y="176" width="87" height="40" rx="5"/>
+  <text class="chunk-text" fill="#0f172a" x="672.5" y="194" text-anchor="middle">Chunk 4</text>
+  <text class="sub" fill="#475569" x="672.5" y="209" text-anchor="middle">+ sample</text>
+
+  <line class="axis-rule" stroke="#64748b" x1="150" y1="234" x2="720" y2="234"/>
+  <polygon class="arrow-head" fill="#64748b" points="720,234 712,230 712,238"/>
+
+  <text class="sub" fill="#475569" x="197.5" y="251" text-anchor="middle">t1</text>
+  <text class="sub" fill="#475569" x="292.5" y="251" text-anchor="middle">t2</text>
+  <text class="sub" fill="#475569" x="387.5" y="251" text-anchor="middle">t3</text>
+  <text class="sub" fill="#475569" x="482.5" y="251" text-anchor="middle">t4</text>
+  <text class="sub" fill="#475569" x="577.5" y="251" text-anchor="middle">t5</text>
+  <text class="sub" fill="#475569" x="672.5" y="251" text-anchor="middle">t6</text>
+
+  <text class="sub" fill="#475569" x="435" y="271" text-anchor="middle">All three workers compute in parallel during t3 and t4; the LM head runs only on the final chunk</text>
+</svg>
