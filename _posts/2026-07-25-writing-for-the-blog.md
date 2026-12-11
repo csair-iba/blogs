@@ -141,7 +141,7 @@ Put images in `images/` as `.webp` (for raster graphics and screenshots) or `.sv
 ![A short, real description of the image](/blogs/images/your-image.webp)
 ```
 
-![A sample image that reads Hello, World](/blogs/images/hello-world.webp)
+![A sample image that reads Hello, World](/blogs/images/hello-world.svg)
 
 SVG diagrams referenced this way are automatically inlined so they adapt to both light and dark themes. Always write real alt text describing what's in the image; "Diagram" or the filename isn't a description, and it's the only version of the image some readers get.
 
