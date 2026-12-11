@@ -14,7 +14,7 @@ math: false
 
 In our OS course, we pushed xv6 further than it was meant to go. We finished MIT's lab assignments, kept extending the kernel, and eventually got it running TinyStories50M. We stopped at the smallest model because, as we told ourselves, "xv6 couldn't hold more."
 
-That limit stuck with us. Before this, we had split work across machines for our PDC project: distributed edge detection on Raspberry Pis (Syed Taha wrote about it [here]). Then summer came. We wanted to harden xv6's security, and to test that we needed a real application where lots of xv6 instances talk to each other. There was no single eureka moment. The pieces were already lying around, so we put them together: if one xv6 can't hold a bigger model, a few of them can share it.
+That limit stuck with us. Before this, we had split work across machines for our PDC project: distributed edge detection on Raspberry Pis. Then summer came. We wanted to harden xv6's security, and to test that we needed a real application where lots of xv6 instances talk to each other. There was no single eureka moment. The pieces were already lying around, so we put them together: if one xv6 can't hold a bigger model, a few of them can share it.
 
 That project became **DistInf**, a pipeline-parallel LLM inference system running on a hardened xv6-riscv kernel.
 
