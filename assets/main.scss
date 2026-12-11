@@ -18,13 +18,13 @@ $base-font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
 }
 
 :root {
-  --bg: #ffffff;
-  --surface: #f7f9fc;
-  --ink: #111827;
-  --muted: #526071;
-  --line: #e2e8f0;
-  --accent: #0386d6;
-  --accent-hover: #0268a8;
+  --bg: #eff1f5;
+  --surface: #e6e9ef;
+  --ink: #2c2f42;
+  --muted: #5c5f77;
+  --line: #ccd0da;
+  --accent: #6e012f;
+  --accent-hover: #8f0a42;
 
   // Aliases for SVG diagrams
   --page: var(--bg);
@@ -35,13 +35,13 @@ $base-font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
 }
 
 :root[data-theme="dark"] {
-  --bg: #0d1117;
-  --surface: #151b23;
-  --ink: #eef2f6;
-  --muted: #94a3b8;
-  --line: rgba(238, 242, 246, 0.14);
-  --accent: #38bdf8;
-  --accent-hover: #7dd3fc;
+  --bg: #303446;
+  --surface: #292c3c;
+  --ink: #e2e6f5;
+  --muted: #a5adce;
+  --line: #454a63;
+  --accent: #f0b83a;
+  --accent-hover: #f7cd6b;
   color-scheme: dark;
 }
 

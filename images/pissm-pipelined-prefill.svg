@@ -8,12 +8,12 @@
     .pissm-pf .label { fill: var(--ink, #0f172a); font-size: 12.5px; font-weight: 600; }
     .pissm-pf .sub { fill: var(--ink-soft, #475569); font-size: 11px; font-weight: 400; }
     .pissm-pf .chunk-text { fill: var(--ink, #0f172a); font-size: 11.5px; font-weight: 600; }
-    .pissm-pf .c1 { fill: var(--accent, #0386d6); fill-opacity: 0.16; stroke: var(--accent, #0386d6); stroke-width: 1.25; }
+    .pissm-pf .c1 { fill: var(--accent, #6e012f); fill-opacity: 0.14; stroke: var(--accent, #6e012f); stroke-width: 1.25; }
     .pissm-pf .c2 { fill: #0d9488; fill-opacity: 0.16; stroke: #0d9488; stroke-width: 1.25; }
-    .pissm-pf .c3 { fill: #d97706; fill-opacity: 0.16; stroke: #d97706; stroke-width: 1.25; }
+    .pissm-pf .c3 { fill: #bd7f01; fill-opacity: 0.16; stroke: #bd7f01; stroke-width: 1.25; }
     .pissm-pf .c4 { fill: #7c3aed; fill-opacity: 0.15; stroke: #7c3aed; stroke-width: 1.25; }
     :root[data-theme="dark"] .pissm-pf .c2 { fill: #2dd4bf; stroke: #2dd4bf; }
-    :root[data-theme="dark"] .pissm-pf .c3 { fill: #fbbf24; stroke: #fbbf24; }
+    :root[data-theme="dark"] .pissm-pf .c3 { fill: #e05282; stroke: #e05282; }
     :root[data-theme="dark"] .pissm-pf .c4 { fill: #a78bfa; stroke: #a78bfa; }
     .pissm-pf .wait { fill: none; stroke: var(--rule, #cbd5e1); stroke-width: 1; stroke-dasharray: 3 3; }
     .pissm-pf .arrow-head { fill: var(--ink-soft, #64748b); }
@@ -35,7 +35,7 @@
   <text class="label" fill="#0f172a" x="24" y="79">Worker 1</text>
   <text class="sub" fill="#475569" x="24" y="95">layers 0 to 11</text>
 
-  <rect class="c1" fill="#d9eefb" stroke="#0386d6" x="154" y="60" width="87" height="40" rx="5"/>
+  <rect class="c1" fill="#f3dfe8" stroke="#6e012f" x="154" y="60" width="87" height="40" rx="5"/>
   <text class="chunk-text" fill="#0f172a" x="197.5" y="84" text-anchor="middle">Chunk 1</text>
 
   <rect class="c2" fill="#d7f2ef" stroke="#0d9488" x="249" y="60" width="87" height="40" rx="5"/>
@@ -53,7 +53,7 @@
   <rect class="wait" fill="none" stroke="#cbd5e1" x="154" y="118" width="87" height="40" rx="5"/>
   <text class="sub" fill="#475569" x="197.5" y="142" text-anchor="middle">waiting</text>
 
-  <rect class="c1" fill="#d9eefb" stroke="#0386d6" x="249" y="118" width="87" height="40" rx="5"/>
+  <rect class="c1" fill="#f3dfe8" stroke="#6e012f" x="249" y="118" width="87" height="40" rx="5"/>
   <text class="chunk-text" fill="#0f172a" x="292.5" y="142" text-anchor="middle">Chunk 1</text>
 
   <rect class="c2" fill="#d7f2ef" stroke="#0d9488" x="344" y="118" width="87" height="40" rx="5"/>
@@ -71,7 +71,7 @@
   <rect class="wait" fill="none" stroke="#cbd5e1" x="154" y="176" width="182" height="40" rx="5"/>
   <text class="sub" fill="#475569" x="245" y="200" text-anchor="middle">waiting</text>
 
-  <rect class="c1" fill="#d9eefb" stroke="#0386d6" x="344" y="176" width="87" height="40" rx="5"/>
+  <rect class="c1" fill="#f3dfe8" stroke="#6e012f" x="344" y="176" width="87" height="40" rx="5"/>
   <text class="chunk-text" fill="#0f172a" x="387.5" y="200" text-anchor="middle">Chunk 1</text>
 
   <rect class="c2" fill="#d7f2ef" stroke="#0d9488" x="439" y="176" width="87" height="40" rx="5"/>
